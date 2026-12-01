@@ -483,7 +483,6 @@ function solveCube(start: { cp: number[]; co: number[]; ep: number[]; eo: number
   const h1root = Math.max(P1_TS[slice0 * 2187 + twist0], P1_FS[slice0 * 2048 + flip0]);
   runPass(CUBE_BUDGET, false);
   if (best === null) runPass(FALLBACK_BUDGET, true);
-  if (process.env.MAKEFUN_DEBUG) console.error(`solved len=${best === null ? -1 : best.length}`);
   return best;
 
   function runPass(limit: number, stopAtFirst: boolean): void {
@@ -493,7 +492,6 @@ function solveCube(start: { cp: number[]; co: number[]; ep: number[]; eo: number
       if (dfs1(twist0, flip0, slice0, 0, d1, s, -1, h1root)) break;
       if (stopAtFirst && best !== null) break;
     }
-    if (process.env.MAKEFUN_DEBUG) console.error(`pass nodes=${s.nodes} bestLen=${bestLen} aborted=${s.aborted}`);
   }
 
 }
